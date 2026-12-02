@@ -4,7 +4,7 @@
 #
 # The broken examples are issues/issue-01.md with only one line changed.
 
-from mailroom.checks import check_greeting, check_preview, check_subject
+from mailroom.checks import check_greeting, check_link, check_preview, check_subject
 
 ISSUE_01_PATH: str = "issues/issue-01.md"
 ISSUE_01_SUBJECT_LINE: str = "Subject: The Steep Club opens Monday"
@@ -14,6 +14,7 @@ ISSUE_01_PREVIEW_LINE: str = (
 ISSUE_01_GREETING_LINE: str = "Hi {{first_name}},"
 ISSUE_01_SIGN_OFF_LINE: str = "Steep well,"
 GREETING_PROBLEM: str = "greeting does not use {{first_name}}"
+ISSUE_01_LINK_LINE: str = "[Join The Steep Club](https://kettlebird.example/steep-club)"
 
 
 def read_issue(path: str) -> str:
@@ -120,3 +121,42 @@ def test_any_greeting_word_is_fine() -> None:
     # setup check: the swap really happened, so this test is not just re-testing issue-01
     assert "Hello {{first_name}}," in issue.splitlines(), "the greeting should now start with Hello"
     assert check_greeting(issue) == []
+
+
+# --- check_link (rule 4) ----------------------------------------------------
+# A silent .replace here would leave issue-01 unchanged, which gives [] and makes
+# every broken test below fail loudly, so these tests need no setup checks.
+
+
+def test_good_issue_link_gives_no_problems() -> None:
+    issue: str = read_issue(ISSUE_01_PATH)
+    assert check_link(issue) == []
+
+
+def test_link_line_removed_gives_one_problem() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(ISSUE_01_LINK_LINE, "")
+    assert check_link(issue) == ["main link is missing"]
+
+
+def test_second_link_gives_one_problem() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(
+        "cancel in two clicks.",
+        "cancel in two clicks. [Read the menu](https://kettlebird.example/menu)",
+    )
+    assert check_link(issue) == ["found 2 main links, expected exactly 1"]
+
+
+def test_bare_url_does_not_count_as_a_link() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(
+        ISSUE_01_LINK_LINE,
+        "https://kettlebird.example/steep-club",
+    )
+    assert check_link(issue) == ["main link is missing"]
+
+
+def test_http_link_gives_one_problem() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(
+        "(https://kettlebird.example/steep-club)",
+        "(http://kettlebird.example/steep-club)",
+    )
+    assert check_link(issue) == ["main link must start with https://"]

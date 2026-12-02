@@ -9,6 +9,9 @@ MAX_PREVIEW_LENGTH: int = 90   # rule 2: counted after the "Preview: " label
 PREVIEW_LABEL: str = "Preview: "
 PREVIEW_LINE: int = 1          # rule 2: the preview must be the second line (counting from 0)
 FIRST_NAME_PLACEHOLDER: str = "{{first_name}}"   # rule 3: the greeting must contain this exactly
+MAIN_LINK_START: str = "](https://"     # rule 4: a main link is [text](https://...)
+INSECURE_LINK_START: str = "](http://"  # rule 4: an http link counts as a link, but is a problem
+EXPECTED_MAIN_LINKS: int = 1            # rule 4: exactly one main link
 
 
 def check_subject(issue_text: str) -> list[str]:
@@ -46,4 +49,27 @@ def check_greeting(issue_text: str) -> list[str]:
     greeting: str = find_greeting_line(issue_text.splitlines())
     if FIRST_NAME_PLACEHOLDER not in greeting:
         return ["greeting does not use " + FIRST_NAME_PLACEHOLDER]
+    return []
+
+
+def count_occurrences(text: str, part: str) -> int:
+    """Promise: count how many times `part` appears in `text`.
+
+    Splitting at `part` cuts the text into one more piece than there are matches.
+    """
+    pieces: list[str] = text.split(part)
+    return len(pieces) - 1
+
+
+def check_link(issue_text: str) -> list[str]:
+    """Promise: give back every problem with the main link (rule 4); [] means fine."""
+    https_links: int = count_occurrences(issue_text, MAIN_LINK_START)
+    http_links: int = count_occurrences(issue_text, INSECURE_LINK_START)
+    all_links: int = https_links + http_links
+    if all_links == 0:
+        return ["main link is missing"]
+    if all_links != EXPECTED_MAIN_LINKS:
+        return [f"found {all_links} main links, expected exactly {EXPECTED_MAIN_LINKS}"]
+    if http_links > 0:
+        return ["main link must start with https://"]
     return []
