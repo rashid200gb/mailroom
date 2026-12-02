@@ -10,6 +10,7 @@ from mailroom.subscribers import (
     count_group,
     count_joined_between,
     first_monday_of_next_month,
+    parse_year_month_day,
     read_subscribers,
 )
 
@@ -92,3 +93,22 @@ def test_joined_between_month_with_no_joiners() -> None:
 def test_joined_between_whole_year_counts_everyone() -> None:
     text: str = read_subscribers(SUBSCRIBERS_FILE)
     assert count_joined_between(text, date(2026, 1, 1), date(2026, 12, 31)) == 24
+
+
+# --- parse_year_month_day (YYYY-MM-DD, as typed after next-monday) ----------
+
+
+def test_parse_last_day_of_the_year() -> None:
+    assert parse_year_month_day("2026-12-31") == date(2026, 12, 31)
+
+
+def test_parse_end_of_february() -> None:
+    assert parse_year_month_day("2026-02-28") == date(2026, 2, 28)
+
+
+def test_parse_leading_zeros() -> None:
+    assert parse_year_month_day("2026-05-01") == date(2026, 5, 1)
+
+
+def test_parse_next_year() -> None:
+    assert parse_year_month_day("2027-01-04") == date(2027, 1, 4)

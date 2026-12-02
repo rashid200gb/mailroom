@@ -70,3 +70,9 @@ def count_joined_between(text: str, start: date, end: date) -> int:
         if is_in_range(joined_on, start, end):
             count += 1
     return count
+
+
+def parse_year_month_day(text: str) -> date:
+    """Promise: turn text like "2026-12-31" (YYYY-MM-DD) into a date."""
+    parts: list[str] = text.split("-")
+    return date(int(parts[0]), int(parts[1]), int(parts[2]))

@@ -1,15 +1,30 @@
 import sys
+from datetime import date
 
-from mailroom.subscribers import SUBSCRIBERS_FILE, count_emails, read_subscribers
+from mailroom.subscribers import (
+    SUBSCRIBERS_FILE,
+    count_emails,
+    first_monday_of_next_month,
+    parse_year_month_day,
+    read_subscribers,
+)
+
+USAGE: str = "Usage: mailroom count | mailroom next-monday <YYYY-MM-DD>"
 
 
 def main() -> None:
     if len(sys.argv) < 2:
-        print("Usage: mailroom count | mailroom check <issue file>")
+        print(USAGE)
         return
     command: str = sys.argv[1]
     if command == "count":
         text: str = read_subscribers(SUBSCRIBERS_FILE)
         print(count_emails(text))
+    elif command == "next-monday":
+        if len(sys.argv) < 3:
+            print(USAGE)
+            return
+        run_date: date = parse_year_month_day(sys.argv[2])
+        print(first_monday_of_next_month(run_date))
     else:
         print(f"Unknown command: {command}")
