@@ -18,7 +18,7 @@ The goal is that **the learner understands every line**, not that the code gets 
 
 ## 2. Where the learner is in the course
 
-Covered so far: **lessons 13.1–13.7 and 13.11.**
+Covered so far: **lessons 13.1–13.7, 13.9 and 13.11.**
 
 | Lesson | Topic | Status |
 |---|---|---|
@@ -30,7 +30,7 @@ Covered so far: **lessons 13.1–13.7 and 13.11.**
 | 13.6 | Functions: the signature is the contract (type-labelled params and return) | ✅ covered |
 | 13.7 | Lists and dictionaries (`list[...]`, `dict[str, ...]`, records, `.get()`, `len()`, indexing from 0, `KeyError`/`IndexError`, `sorted()` with `key=` and `reverse=True`) | ✅ covered |
 | 13.8 | Text from a file | ⏳ not yet |
-| 13.9 | Dates | ⏳ not yet |
+| 13.9 | Dates | ✅ covered |
 | 13.10 | When it breaks: reading an error | ⏳ not yet |
 | 13.11 | Tests first: the TDG loop (pytest) | ✅ covered |
 | 13.12 | Judgment | ⏳ not yet |
@@ -55,10 +55,13 @@ new lesson, and commit that change.
   (`sys.argv[1]` is the first one, always a `str`).
 - pytest: test files in `tests/`, `def test_...() -> None:` functions with `assert`,
   run with `uv run pytest`; the TDG loop (tests and expected answers first, then the code).
+- Dates: `from datetime import date, timedelta`; `date(year, month, day)`, `date + timedelta(days=n)`,
+  `.weekday()` (Monday is 0), comparing dates with `<` / `<=`; reading `DD/MM/YYYY` text with
+  `.split("/")` and `int()`. Functions take the date as a parameter and never read today's date.
 
 ### Not yet taught — do NOT use without teaching first
 
-File reading/writing, `open()`, CSV/JSON modules, `datetime`, `try`/`except` and raising errors,
+File reading/writing, `open()`, CSV/JSON modules, `datetime.strptime`, `try`/`except` and raising errors,
 classes, `@dataclass`, `TypedDict`, `Enum`, comprehensions
 (list/dict/set), `lambda` (except a tiny `key=` in `sorted()` *after explaining it*), generators,
 decorators, `async`, third-party libraries, `import` of anything beyond what is already in the repo.
