@@ -5,14 +5,14 @@
 # The broken example is issues/issue-01.md with three lines changed. A silent .replace
 # would make the problem list shorter than expected, so the test would fail loudly.
 
-from mailroom.issue import check_issue
+from mailroom.issue import check_issue, read_issue
 
 ISSUE_01_PATH: str = "issues/issue-01.md"
 
 
-def read_issue(path: str) -> str:
-    with open(path, encoding="utf-8") as file:
-        return file.read()
+def test_read_issue_gives_the_file_text() -> None:
+    text: str = read_issue(ISSUE_01_PATH)
+    assert text.startswith("Subject: The Steep Club opens Monday")
 
 
 def test_good_issue_gives_no_problems() -> None:

@@ -5,6 +5,7 @@
 # The broken examples are issues/issue-01.md with only one line changed.
 
 from mailroom.checks import check_footer, check_greeting, check_link, check_preview, check_subject
+from mailroom.issue import read_issue
 
 ISSUE_01_PATH: str = "issues/issue-01.md"
 ISSUE_01_SUBJECT_LINE: str = "Subject: The Steep Club opens Monday"
@@ -20,11 +21,6 @@ ISSUE_01_FOOTER_LINE_2: str = "Kettlebird Tea, {{company_address}} · Unsubscrib
 SIGN_OFF_PROBLEM: str = "sign-off is missing before the footer"
 FOOTER_LINE_1_PROBLEM: str = "footer line \"You're getting this because...\" is missing"
 FOOTER_LINE_2_PROBLEM: str = "footer line with \"Unsubscribe: {{unsubscribe_url}}\" is missing"
-
-
-def read_issue(path: str) -> str:
-    with open(path, encoding="utf-8") as file:
-        return file.read()
 
 
 def test_good_issue_subject_gives_no_problems() -> None:

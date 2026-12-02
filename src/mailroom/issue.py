@@ -15,3 +15,9 @@ def check_issue(issue_text: str) -> list[str]:
         + check_link(issue_text)
         + check_footer(issue_text)
     )
+
+
+def read_issue(path: str) -> str:
+    """Promise: give back the whole issue file at `path` as one piece of text."""
+    with open(path, encoding="utf-8") as file:
+        return file.read()
