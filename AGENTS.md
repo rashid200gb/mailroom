@@ -70,7 +70,13 @@ new lesson, and commit that change.
 - `in` / `not in` as a test: `part in text` is `True` when `text` contains `part`;
   `item in some_list` is `True` when one item equals `item` exactly. (Different from `for x in ...`.)
 - `\"` inside a `"..."` string puts a real `"` character in the text
-  (`"say \"hi\""` is the text `say "hi"`).
+  (`"say \"hi\""` is the text `say "hi"`); `\n` inside a string starts a new line.
+- Email (standard library): `from email.message import EmailMessage`; set headers like a dict
+  (`message["To"] = ...`), `message.set_content(body)` (the body is stored ending with `\n`),
+  `message.get_content()`, a missing header reads as `None`.
+  `import smtplib`; `with smtplib.SMTP(host, port) as server:` and `server.send_message(message)`.
+  Only ever to the pretend local server (`localhost:8025`, run with
+  `uv run python -m aiosmtpd -n -l localhost:8025`). Tests never connect to a mail server.
 
 ### Not yet taught — do NOT use without teaching first
 

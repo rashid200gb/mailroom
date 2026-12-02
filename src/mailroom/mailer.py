@@ -1,0 +1,38 @@
+# mailer.py: build newsletter emails and send them, only to the pretend local server
+#
+# tests/test_mailer.py tests build_message. Run the tests with:  uv run pytest
+
+from email.message import EmailMessage
+
+from mailroom.checks import PREVIEW_LINE, SUBJECT_LABEL
+
+SMTP_HOST: str = "localhost"   # only ever the pretend server on this computer
+SMTP_PORT: int = 8025          # start it with: uv run python -m aiosmtpd -n -l localhost:8025
+FROM_ADDRESS: str = "newsletter@example.com"
+
+
+def subject_text(lines: list[str]) -> str:
+    """Rule: the email subject is the first line without its "Subject: " label."""
+    return lines[0].replace(SUBJECT_LABEL, "")
+
+
+def body_text(lines: list[str]) -> str:
+    """Rule: the body is every line after the Preview line, starting at the first non-blank one."""
+    start: int = PREVIEW_LINE + 1
+    while start < len(lines) and lines[start] == "":
+        start += 1
+    body: str = ""
+    for index in range(start, len(lines)):
+        body = body + lines[index] + "\n"
+    return body
+
+
+def build_message(issue_text: str, to_address: str, from_address: str) -> EmailMessage:
+    """Promise: build one email from an issue: subject after "Subject: ", body after the Preview line."""
+    lines: list[str] = issue_text.splitlines()
+    message: EmailMessage = EmailMessage()
+    message["To"] = to_address
+    message["From"] = from_address
+    message["Subject"] = subject_text(lines)
+    message.set_content(body_text(lines))
+    return message

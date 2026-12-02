@@ -6,6 +6,7 @@ from datetime import date, timedelta
 
 SUBSCRIBERS_FILE: str = "data/subscribers.csv"
 HEADER_LINES: int = 1   # the first line holds column names, not a subscriber
+EMAIL_COLUMN: int = 2   # first_name=0, last_name=1, email=2
 GROUP_COLUMN: int = 3   # first_name=0, last_name=1, email=2, group=3
 JOINED_COLUMN: int = 4  # joined_on, written as DD/MM/YYYY
 MONDAY: int = 0         # .weekday() counts Monday as 0
@@ -76,3 +77,13 @@ def parse_year_month_day(text: str) -> date:
     """Promise: turn text like "2026-12-31" (YYYY-MM-DD) into a date."""
     parts: list[str] = text.split("-")
     return date(int(parts[0]), int(parts[1]), int(parts[2]))
+
+
+def subscriber_emails(text: str) -> list[str]:
+    """Promise: give back every subscriber's email address, in file order (header skipped)."""
+    lines: list[str] = text.splitlines()
+    emails: list[str] = []
+    for index in range(HEADER_LINES, len(lines)):
+        fields: list[str] = lines[index].split(",")
+        emails.append(fields[EMAIL_COLUMN])
+    return emails
