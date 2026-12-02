@@ -4,7 +4,7 @@
 # If every assert holds, the last line prints. If one fails, Python stops
 # with AssertionError and shows that assert's message.
 
-from mailroom import SUBSCRIBERS_FILE, count_emails, count_group, read_subscribers
+from mailroom.subscribers import SUBSCRIBERS_FILE, count_emails, count_group, read_subscribers
 
 subscribers: str = read_subscribers(SUBSCRIBERS_FILE)
 

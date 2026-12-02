@@ -18,7 +18,7 @@ The goal is that **the learner understands every line**, not that the code gets 
 
 ## 2. Where the learner is in the course
 
-Covered so far: **up to and including lesson 13.7.**
+Covered so far: **lessons 13.1–13.7 and 13.11.**
 
 | Lesson | Topic | Status |
 |---|---|---|
@@ -32,7 +32,7 @@ Covered so far: **up to and including lesson 13.7.**
 | 13.8 | Text from a file | ⏳ not yet |
 | 13.9 | Dates | ⏳ not yet |
 | 13.10 | When it breaks: reading an error | ⏳ not yet |
-| 13.11 | Tests first: the TDG loop (pytest) | ⏳ not yet |
+| 13.11 | Tests first: the TDG loop (pytest) | ✅ covered |
 | 13.12 | Judgment | ⏳ not yet |
 | 13.13 | How today's tools realize it | ⏳ not yet |
 | Lab 13 | Choices that last (adds ruff) | ⏳ not yet |
@@ -53,11 +53,13 @@ new lesson, and commit that change.
 - `uv run`, `uv run pyright`.
 - `import sys` and `sys.argv` to read words typed after the command
   (`sys.argv[1]` is the first one, always a `str`).
+- pytest: test files in `tests/`, `def test_...() -> None:` functions with `assert`,
+  run with `uv run pytest`; the TDG loop (tests and expected answers first, then the code).
 
 ### Not yet taught — do NOT use without teaching first
 
 File reading/writing, `open()`, CSV/JSON modules, `datetime`, `try`/`except` and raising errors,
-pytest and test files, classes, `@dataclass`, `TypedDict`, `Enum`, comprehensions
+classes, `@dataclass`, `TypedDict`, `Enum`, comprehensions
 (list/dict/set), `lambda` (except a tiny `key=` in `sorted()` *after explaining it*), generators,
 decorators, `async`, third-party libraries, `import` of anything beyond what is already in the repo.
 
@@ -103,6 +105,8 @@ faith** — every claim is checked by running the code (and, from 13.11 on, by t
 - Name the *choices* (rules) in the code clearly — e.g. what counts as "late" — so they can be
   read and questioned. Rules belong in clearly named variables or functions, not hidden inside
   long expressions.
+- One module per job.
+- Only the commands module prints.
 - Do not add dependencies, config, CI, or tools without asking.
 - Commit only when the learner asks. Use short, clear commit messages.
 
@@ -112,13 +116,14 @@ faith** — every claim is checked by running the code (and, from 13.11 on, by t
 - **Package/project manager:** [uv](https://docs.astral.sh/uv/). Never use `pip` directly.
 - **Type checker:** Pyright in **strict** mode (configured in `pyproject.toml` under
   `[tool.pyright]`). Every function needs type labels; a missing label is an error.
-- **Linter:** none yet (ruff arrives in Lab 13). **Tests:** none yet (pytest arrives in 13.11).
+- **Linter:** none yet (ruff arrives in Lab 13). **Tests:** pytest (`uv run pytest`).
 
 Common commands:
 
 ```bash
 uv sync                    # create .venv and install dev tools
-uv run mailroom-live       # run the app (calls main() in src/mailroom_live/__init__.py)
+uv run mailroom            # run the app (calls main() in src/mailroom/commands.py)
+uv run python check.py     # run the checks
 uv run python path/to/file.py
 uv run pyright             # type-check
 uv add <package>           # ONLY with the learner's permission
@@ -129,13 +134,19 @@ uv add <package>           # ONLY with the learner's permission
 ```
 mailroom/
 ├── AGENTS.md              # this file
+├── CLAUDE.md              # points to AGENTS.md
 ├── README.md
 ├── pyproject.toml         # project metadata, dev deps, pyright config
 ├── .python-version        # 3.15
 ├── uv.lock                # locked dependencies (commit it)
+├── check.py               # plain-assert checks: uv run python check.py
+├── data/
+│   └── subscribers.csv    # practice data
 └── src/
-    └── mailroom_live/
-        └── __init__.py    # main() entry point
+    └── mailroom/
+        ├── __init__.py    # empty: marks the folder as a package
+        ├── commands.py    # main() entry point; the only module that prints
+        └── subscribers.py # read and count subscribers
 ```
 
 ## 8. Repository
