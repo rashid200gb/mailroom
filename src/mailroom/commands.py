@@ -1,16 +1,22 @@
 import sys
 from datetime import date
+from email.message import EmailMessage
 
 from mailroom.issue import check_issue, read_issue
+from mailroom.mailer import FROM_ADDRESS, build_message, send_messages
 from mailroom.subscribers import (
     SUBSCRIBERS_FILE,
     count_emails,
     first_monday_of_next_month,
     parse_year_month_day,
     read_subscribers,
+    subscriber_emails,
 )
 
-USAGE: str = "Usage: mailroom count | mailroom next-monday <YYYY-MM-DD> | mailroom check <issue file>"
+USAGE: str = (
+    "Usage: mailroom count | mailroom next-monday <YYYY-MM-DD> "
+    "| mailroom check <issue file> | mailroom send <issue file>"
+)
 
 
 def main() -> None:
@@ -36,5 +42,20 @@ def main() -> None:
             print("No problems found.")
         for problem in problems:
             print(problem)
+    elif command == "send":
+        if len(sys.argv) < 3:
+            print(USAGE)
+            return
+        issue_text: str = read_issue(sys.argv[2])
+        problems: list[str] = check_issue(issue_text)
+        if len(problems) > 0:
+            for problem in problems:
+                print(problem)
+            print("Not sent.")
+            return
+        emails: list[str] = subscriber_emails(read_subscribers(SUBSCRIBERS_FILE))
+        messages: list[EmailMessage] = [build_message(issue_text, email, FROM_ADDRESS) for email in emails]
+        send_messages(messages)
+        print(f"Sent to {len(messages)} subscribers.")
     else:
         print(f"Unknown command: {command}")

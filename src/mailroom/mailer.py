@@ -1,7 +1,9 @@
 # mailer.py: build newsletter emails and send them, only to the pretend local server
 #
-# tests/test_mailer.py tests build_message. Run the tests with:  uv run pytest
+# tests/test_mailer.py tests build_message; send_messages is checked by a real run.
+# Run the tests with:  uv run pytest
 
+import smtplib
 from email.message import EmailMessage
 
 from mailroom.checks import PREVIEW_LINE, SUBJECT_LABEL
@@ -36,3 +38,10 @@ def build_message(issue_text: str, to_address: str, from_address: str) -> EmailM
     message["Subject"] = subject_text(lines)
     message.set_content(body_text(lines))
     return message
+
+
+def send_messages(messages: list[EmailMessage]) -> None:
+    """Promise: hand every message to the pretend server at SMTP_HOST:SMTP_PORT, over one connection."""
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
+        for message in messages:
+            server.send_message(message)
