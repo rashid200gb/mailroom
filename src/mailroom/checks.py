@@ -8,6 +8,7 @@ SUBJECT_LABEL: str = "Subject: "
 MAX_PREVIEW_LENGTH: int = 90   # rule 2: counted after the "Preview: " label
 PREVIEW_LABEL: str = "Preview: "
 PREVIEW_LINE: int = 1          # rule 2: the preview must be the second line (counting from 0)
+FIRST_NAME_PLACEHOLDER: str = "{{first_name}}"   # rule 3: the greeting must contain this exactly
 
 
 def check_subject(issue_text: str) -> list[str]:
@@ -29,4 +30,20 @@ def check_preview(issue_text: str) -> list[str]:
     preview_length: int = len(lines[PREVIEW_LINE]) - len(PREVIEW_LABEL)
     if preview_length > MAX_PREVIEW_LENGTH:
         return [f"is {preview_length} characters, more than {MAX_PREVIEW_LENGTH}"]
+    return []
+
+
+def find_greeting_line(lines: list[str]) -> str:
+    """Rule: the greeting is the first non-blank line after the Preview line; "" if there is none."""
+    for index in range(PREVIEW_LINE + 1, len(lines)):
+        if lines[index] != "":
+            return lines[index]
+    return ""
+
+
+def check_greeting(issue_text: str) -> list[str]:
+    """Promise: give back every problem with the greeting line (rule 3); [] means fine."""
+    greeting: str = find_greeting_line(issue_text.splitlines())
+    if FIRST_NAME_PLACEHOLDER not in greeting:
+        return ["greeting does not use " + FIRST_NAME_PLACEHOLDER]
     return []

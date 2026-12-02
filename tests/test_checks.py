@@ -4,13 +4,16 @@
 #
 # The broken examples are issues/issue-01.md with only one line changed.
 
-from mailroom.checks import check_preview, check_subject
+from mailroom.checks import check_greeting, check_preview, check_subject
 
 ISSUE_01_PATH: str = "issues/issue-01.md"
 ISSUE_01_SUBJECT_LINE: str = "Subject: The Steep Club opens Monday"
 ISSUE_01_PREVIEW_LINE: str = (
     "Preview: Your monthly tea box, chosen by our blenders. Founding members get the first box free."
 )
+ISSUE_01_GREETING_LINE: str = "Hi {{first_name}},"
+ISSUE_01_SIGN_OFF_LINE: str = "Steep well,"
+GREETING_PROBLEM: str = "greeting does not use {{first_name}}"
 
 
 def read_issue(path: str) -> str:
@@ -79,3 +82,41 @@ def test_second_line_not_a_preview_gives_one_problem() -> None:
         "Teaser: Your monthly tea box, chosen by our blenders. Founding members get the first box free.",
     )
     assert check_preview(issue) == ["line is missing"]
+
+
+# --- check_greeting (rule 3) ------------------------------------------------
+
+
+def test_good_issue_greeting_gives_no_problems() -> None:
+    issue: str = read_issue(ISSUE_01_PATH)
+    assert check_greeting(issue) == []
+
+
+def test_greeting_without_placeholder_gives_one_problem() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(ISSUE_01_GREETING_LINE, "Hi there,")
+    assert check_greeting(issue) == [GREETING_PROBLEM]
+
+
+def test_greeting_with_misspelled_placeholder_gives_one_problem() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(ISSUE_01_GREETING_LINE, "Hi {{firstname}},")
+    assert check_greeting(issue) == [GREETING_PROBLEM]
+
+
+def test_greeting_with_single_braces_gives_one_problem() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(ISSUE_01_GREETING_LINE, "Hi {first_name},")
+    assert check_greeting(issue) == [GREETING_PROBLEM]
+
+
+def test_placeholder_only_in_sign_off_gives_one_problem() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(ISSUE_01_GREETING_LINE, "Hi there,")
+    issue = issue.replace(ISSUE_01_SIGN_OFF_LINE, "Steep well, {{first_name}}")
+    # setup check: the placeholder really moved to the sign-off
+    assert "Steep well, {{first_name}}" in issue.splitlines(), "the sign-off should now use {{first_name}}"
+    assert check_greeting(issue) == [GREETING_PROBLEM]
+
+
+def test_any_greeting_word_is_fine() -> None:
+    issue: str = read_issue(ISSUE_01_PATH).replace(ISSUE_01_GREETING_LINE, "Hello {{first_name}},")
+    # setup check: the swap really happened, so this test is not just re-testing issue-01
+    assert "Hello {{first_name}}," in issue.splitlines(), "the greeting should now start with Hello"
+    assert check_greeting(issue) == []
