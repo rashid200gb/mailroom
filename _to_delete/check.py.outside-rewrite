@@ -1,0 +1,48 @@
+# check.py: tests for mailroom.py (plain assert, no pytest needed)
+#
+# Run:  uv run python check.py
+# If every assert holds, the last line prints. If one fails, Python stops
+# with AssertionError and shows that assert's message.
+
+# mailroom.py: tools for working with the subscribers file
+import sys
+
+
+def read_subscribers(path: str) -> str:
+    """Read and return the contents of the subscribers file at `path`."""
+    with open(path, mode="r", encoding="utf-8") as file:
+        return file.read()
+
+
+def count_emails(text: str) -> int:
+    """Promise: count the subscriber rows (one email per row, header not counted)."""
+    lines: list[str] = [line for line in text.splitlines() if line.strip()]
+    if not lines:
+        return 0
+    return len(lines) - 1  # The first line is the header, not an email
+
+
+def count_group(text: str, group: str) -> int:
+    """Promise: count the rows whose group column equals `group`."""
+    count: int = 0
+    lines: list[str] = [line for line in text.splitlines() if line.strip()]
+
+    for line in lines[1:]:  # Skip header row
+        columns: list[str] = line.split(",")
+        if len(columns) > 3 and columns[3].strip() == group:
+            count += 1
+    return count
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("Usage: uv run mailroom.py <name>")
+        sys.exit(1)
+
+    name: str = sys.argv[1]  # e.g. "subscribers"
+    text: str = read_subscribers("data/" + name + ".csv")
+    print(count_emails(text), "emails")
+
+    groups: list[str] = ["newsletter", "vip", "updates"]  # Replace with your actual group names
+    for group in groups:
+        print(group + ":", count_group(text, group))

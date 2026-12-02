@@ -51,6 +51,8 @@ new lesson, and commit that change.
 - `list[T]`, `dict[K, V]`, a dict used as a record (`inv["status"]`), `.get()`, `len()`,
   indexing, `.append()`, `sorted(..., key=..., reverse=True)`.
 - `uv run`, `uv run pyright`.
+- `import sys` and `sys.argv` to read words typed after the command
+  (`sys.argv[1]` is the first one, always a `str`).
 
 ### Not yet taught — do NOT use without teaching first
 

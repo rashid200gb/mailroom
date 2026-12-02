@@ -1,0 +1,44 @@
+# mailroom.py: the real logic for reading the subscribers file
+#
+# check.py tests these functions. Run the tests with:  uv run python check.py
+# mailroom.py: tools for working with the subscribers file
+
+
+def read_subscribers(path: str) -> str:
+    """Read and return the contents of the subscribers file at `path`."""
+    with open(path, mode="r", encoding="utf-8") as file:
+        return file.read()
+
+
+def count_emails(text: str) -> int:
+    """Promise: count the subscriber rows (one email per row, header not counted)."""
+    lines: list[str] = [line for line in text.splitlines() if line.strip()]
+    if not lines:
+        return 0
+    return len(lines) - 1  # Exclude the header row
+
+
+def count_group(text: str, group: str) -> int:
+    """Promise: count the rows whose group column (index 3) equals `group`."""
+    count: int = 0
+    lines: list[str] = [line for line in text.splitlines() if line.strip()]
+
+    # Skip the header row using [1:]
+    for line in lines[1:]:
+        columns: list[str] = line.split(",")
+        if len(columns) > 3 and columns[3].strip() == group:
+            count += 1
+    return count
+
+
+# Example usage:
+if __name__ == "__main__":
+    sample_csv = (
+        "id,name,email,group\n"
+        "1,Alice,alice@example.com,newsletter\n"
+        "2,Bob,bob@example.com,vip\n"
+        "3,Charlie,charlie@example.com,newsletter\n"
+    )
+
+    print("Total subscribers:", count_emails(sample_csv))
+    print("Newsletter group:", count_group(sample_csv, "newsletter"))
