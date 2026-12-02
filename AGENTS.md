@@ -18,7 +18,7 @@ The goal is that **the learner understands every line**, not that the code gets 
 
 ## 2. Where the learner is in the course
 
-Covered so far: **lessons 13.1–13.7, 13.9 and 13.11.**
+Covered so far: **lessons 13.1–13.9 and 13.11.**
 
 | Lesson | Topic | Status |
 |---|---|---|
@@ -29,7 +29,7 @@ Covered so far: **lessons 13.1–13.7, 13.9 and 13.11.**
 | 13.5 | Two conditions (`and`/`or`/`not`), empty values (`None`, `""`, `[]`), `while` loops | ✅ covered |
 | 13.6 | Functions: the signature is the contract (type-labelled params and return) | ✅ covered |
 | 13.7 | Lists and dictionaries (`list[...]`, `dict[str, ...]`, records, `.get()`, `len()`, indexing from 0, `KeyError`/`IndexError`, `sorted()` with `key=` and `reverse=True`) | ✅ covered |
-| 13.8 | Text from a file | ⏳ not yet |
+| 13.8 | Text from a file | ✅ covered |
 | 13.9 | Dates | ✅ covered |
 | 13.10 | When it breaks: reading an error | ⏳ not yet |
 | 13.11 | Tests first: the TDG loop (pytest) | ✅ covered |
@@ -65,6 +65,8 @@ new lesson, and commit that change.
 - Text tools: `text.replace(old, new)` gives back a new text with every `old` swapped for `new`
   (the original is unchanged; no match means no change and no error);
   `line.startswith(start)` gives `True` or `False`.
+- Text from a file: `with open(path, encoding="utf-8") as file:` and `file.read()` to get the
+  whole file as one `str`; `.splitlines()` and `.split(",")` to cut it into lines and fields.
 - `in` / `not in` as a test: `part in text` is `True` when `text` contains `part`;
   `item in some_list` is `True` when one item equals `item` exactly. (Different from `for x in ...`.)
 - `\"` inside a `"..."` string puts a real `"` character in the text
@@ -72,7 +74,7 @@ new lesson, and commit that change.
 
 ### Not yet taught — do NOT use without teaching first
 
-File reading/writing, `open()`, CSV/JSON modules, `datetime.strptime`, `try`/`except` and raising errors,
+File writing, CSV/JSON modules, `datetime.strptime`, `try`/`except` and raising errors,
 classes, `@dataclass`, `TypedDict`, `Enum`, dict/set comprehensions,
 comprehensions with `if`, `lambda` (except a tiny `key=` in `sorted()` *after explaining it*), generators,
 decorators, `async`, third-party libraries, `import` of anything beyond what is already in the repo.
