@@ -58,12 +58,19 @@ new lesson, and commit that change.
 - Dates: `from datetime import date, timedelta`; `date(year, month, day)`, `date + timedelta(days=n)`,
   `.weekday()` (Monday is 0), comparing dates with `<` / `<=`; reading `DD/MM/YYYY` text with
   `.split("/")` and `int()`. Functions take the date as a parameter and never read today's date.
+- List comprehensions: `[expression for item in some_list]`, the one-line form of
+  `new = []` + `for` + `.append()` (same order, same number of items; `[]` in gives `[]` out).
+- `+` between two lists joins them into one longer list, keeping the order
+  (`["a"] + ["b"]` gives `["a", "b"]`).
+- Text tools: `text.replace(old, new)` gives back a new text with every `old` swapped for `new`
+  (the original is unchanged; no match means no change and no error);
+  `line.startswith(start)` gives `True` or `False`.
 
 ### Not yet taught — do NOT use without teaching first
 
 File reading/writing, `open()`, CSV/JSON modules, `datetime.strptime`, `try`/`except` and raising errors,
-classes, `@dataclass`, `TypedDict`, `Enum`, comprehensions
-(list/dict/set), `lambda` (except a tiny `key=` in `sorted()` *after explaining it*), generators,
+classes, `@dataclass`, `TypedDict`, `Enum`, dict/set comprehensions,
+comprehensions with `if`, `lambda` (except a tiny `key=` in `sorted()` *after explaining it*), generators,
 decorators, `async`, third-party libraries, `import` of anything beyond what is already in the repo.
 
 ## 3. The teaching rule (most important)
@@ -145,13 +152,21 @@ mailroom/
 ├── uv.lock                # locked dependencies (commit it)
 ├── data/
 │   └── subscribers.csv    # practice data
-├── tests/
-│   └── test_subscribers.py # pytest tests for subscribers.py: uv run pytest
+├── docs/
+│   └── email-rules.md     # the five rules every newsletter issue must follow
+├── issues/
+│   └── issue-01.md        # a sample issue that follows every rule
+├── tests/                 # run all with: uv run pytest
+│   ├── test_subscribers.py # tests for subscribers.py
+│   ├── test_checks.py     # tests for checks.py (one group per rule)
+│   └── test_issue.py      # tests for issue.py
 └── src/
     └── mailroom/
         ├── __init__.py    # empty: marks the folder as a package
         ├── commands.py    # main() entry point; the only module that prints
-        └── subscribers.py # read and count subscribers
+        ├── subscribers.py # read and count subscribers; dates
+        ├── checks.py      # one check per rule in docs/email-rules.md
+        └── issue.py       # check_issue: every rule, problems in rule order
 ```
 
 ## 8. Repository
