@@ -65,6 +65,10 @@ new lesson, and commit that change.
 - Text tools: `text.replace(old, new)` gives back a new text with every `old` swapped for `new`
   (the original is unchanged; no match means no change and no error);
   `line.startswith(start)` gives `True` or `False`.
+- `in` / `not in` as a test: `part in text` is `True` when `text` contains `part`;
+  `item in some_list` is `True` when one item equals `item` exactly. (Different from `for x in ...`.)
+- `\"` inside a `"..."` string puts a real `"` character in the text
+  (`"say \"hi\""` is the text `say "hi"`).
 
 ### Not yet taught — do NOT use without teaching first
 
