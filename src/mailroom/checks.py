@@ -12,6 +12,9 @@ FIRST_NAME_PLACEHOLDER: str = "{{first_name}}"   # rule 3: the greeting must con
 MAIN_LINK_START: str = "](https://"     # rule 4: a main link is [text](https://...)
 INSECURE_LINK_START: str = "](http://"  # rule 4: an http link counts as a link, but is a problem
 EXPECTED_MAIN_LINKS: int = 1            # rule 4: exactly one main link
+FOOTER_LINE_1_START: str = "You're getting this because"     # rule 5: straight apostrophe
+FOOTER_LINE_2_TEXT: str = "Unsubscribe: {{unsubscribe_url}}"  # rule 5: anywhere in the last line
+FOOTER_LINES: int = 2                   # rule 5: the footer is the last two non-blank lines
 
 
 def check_subject(issue_text: str) -> list[str]:
@@ -73,3 +76,29 @@ def check_link(issue_text: str) -> list[str]:
     if http_links > 0:
         return ["main link must start with https://"]
     return []
+
+
+def non_blank_lines(lines: list[str]) -> list[str]:
+    """Promise: give back only the lines that are not empty, in the same order."""
+    kept: list[str] = []
+    for line in lines:
+        if line != "":
+            kept.append(line)
+    return kept
+
+
+def check_footer(issue_text: str) -> list[str]:
+    """Promise: give back every problem with the sign-off and footer (rule 5), in that order; [] means fine."""
+    lines: list[str] = non_blank_lines(issue_text.splitlines())
+    count: int = len(lines)
+    sign_off_index: int = count - FOOTER_LINES - 1   # rule 5: the line just above the footer
+    footer_1_index: int = count - FOOTER_LINES       # rule 5: second-to-last non-blank line
+    footer_2_index: int = count - 1                  # rule 5: last non-blank line
+    problems: list[str] = []
+    if sign_off_index < 0 or MAIN_LINK_START in lines[sign_off_index]:
+        problems.append("sign-off is missing before the footer")
+    if footer_1_index < 0 or not lines[footer_1_index].startswith(FOOTER_LINE_1_START):
+        problems.append("footer line \"" + FOOTER_LINE_1_START + "...\" is missing")
+    if footer_2_index < 0 or FOOTER_LINE_2_TEXT not in lines[footer_2_index]:
+        problems.append("footer line with \"" + FOOTER_LINE_2_TEXT + "\" is missing")
+    return problems
