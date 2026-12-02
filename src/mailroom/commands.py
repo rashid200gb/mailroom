@@ -1,6 +1,7 @@
 import sys
 from datetime import date
 
+from mailroom.issue import check_issue, read_issue
 from mailroom.subscribers import (
     SUBSCRIBERS_FILE,
     count_emails,
@@ -9,7 +10,7 @@ from mailroom.subscribers import (
     read_subscribers,
 )
 
-USAGE: str = "Usage: mailroom count | mailroom next-monday <YYYY-MM-DD>"
+USAGE: str = "Usage: mailroom count | mailroom next-monday <YYYY-MM-DD> | mailroom check <issue file>"
 
 
 def main() -> None:
@@ -26,5 +27,14 @@ def main() -> None:
             return
         run_date: date = parse_year_month_day(sys.argv[2])
         print(first_monday_of_next_month(run_date))
+    elif command == "check":
+        if len(sys.argv) < 3:
+            print(USAGE)
+            return
+        problems: list[str] = check_issue(read_issue(sys.argv[2]))
+        if len(problems) == 0:
+            print("No problems found.")
+        for problem in problems:
+            print(problem)
     else:
         print(f"Unknown command: {command}")
