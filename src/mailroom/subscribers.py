@@ -1,6 +1,6 @@
-# mailroom.py: the real logic for reading the subscribers file
+# subscribers.py: read the subscribers file and count its rows
 #
-# check.py tests these functions. Run the tests with:  uv run python check.py
+# tests/test_subscribers.py tests these functions. Run the tests with:  uv run pytest
 
 SUBSCRIBERS_FILE: str = "data/subscribers.csv"
 HEADER_LINES: int = 1   # the first line holds column names, not a subscriber

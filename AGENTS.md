@@ -5,7 +5,7 @@ agent (Claude Code, Codex, Cursor, Copilot, etc.).
 
 ## 1. What this project is
 
-- **Name:** `mailroom` (the app's command is still `mailroom-live`)
+- **Name:** `mailroom` (the app's command is `mailroom`)
 - **Owner / learner:** Rashid Mahmood Sajid (comfortable in English and Urdu).
 - **Purpose:** a *learning* project. We are learning programming fundamentals by building it,
   following **Chapter 13 — Programming Fundamentals in the AI Era** of *The AI Agent Factory*
@@ -99,8 +99,9 @@ faith** — every claim is checked by running the code (and, from 13.11 on, by t
 - **Show the commands** you run so the learner can repeat them.
 - After every code change run:
   ```bash
-  uv run mailroom-live   # it still runs
-  uv run pyright         # strict mode must report 0 errors
+  uv run mailroom count   # it still runs
+  uv run pytest           # all tests pass
+  uv run pyright          # strict mode must report 0 errors
   ```
 - Name the *choices* (rules) in the code clearly — e.g. what counts as "late" — so they can be
   read and questioned. Rules belong in clearly named variables or functions, not hidden inside
@@ -123,7 +124,7 @@ Common commands:
 ```bash
 uv sync                    # create .venv and install dev tools
 uv run mailroom            # run the app (calls main() in src/mailroom/commands.py)
-uv run python check.py     # run the checks
+uv run pytest              # run the tests in tests/
 uv run python path/to/file.py
 uv run pyright             # type-check
 uv add <package>           # ONLY with the learner's permission
@@ -139,9 +140,10 @@ mailroom/
 ├── pyproject.toml         # project metadata, dev deps, pyright config
 ├── .python-version        # 3.15
 ├── uv.lock                # locked dependencies (commit it)
-├── check.py               # plain-assert checks: uv run python check.py
 ├── data/
 │   └── subscribers.csv    # practice data
+├── tests/
+│   └── test_subscribers.py # pytest tests for subscribers.py: uv run pytest
 └── src/
     └── mailroom/
         ├── __init__.py    # empty: marks the folder as a package
