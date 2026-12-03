@@ -18,7 +18,7 @@ The goal is that **the learner understands every line**, not that the code gets 
 
 ## 2. Where the learner is in the course
 
-Covered so far: **lessons 13.1–13.9 and 13.11.**
+Covered so far: **lessons 13.1–13.11.**
 
 | Lesson | Topic | Status |
 |---|---|---|
@@ -31,7 +31,7 @@ Covered so far: **lessons 13.1–13.9 and 13.11.**
 | 13.7 | Lists and dictionaries (`list[...]`, `dict[str, ...]`, records, `.get()`, `len()`, indexing from 0, `KeyError`/`IndexError`, `sorted()` with `key=` and `reverse=True`) | ✅ covered |
 | 13.8 | Text from a file | ✅ covered |
 | 13.9 | Dates | ✅ covered |
-| 13.10 | When it breaks: reading an error | ⏳ not yet |
+| 13.10 | When it breaks: reading an error | ✅ covered |
 | 13.11 | Tests first: the TDG loop (pytest) | ✅ covered |
 | 13.12 | Judgment | ⏳ not yet |
 | 13.13 | How today's tools realize it | ⏳ not yet |
@@ -77,10 +77,13 @@ new lesson, and commit that change.
   `import smtplib`; `with smtplib.SMTP(host, port) as server:` and `server.send_message(message)`.
   Only ever to the pretend local server (`localhost:8025`, run with
   `uv run python -m aiosmtpd -n -l localhost:8025`). Tests never connect to a mail server.
+- Errors: read a traceback from the bottom up (last line = what, line above = where);
+  `try:` / `except SomeError:` naming the exact error expected (never a catch-everything `except`);
+  in tests, `with pytest.raises(SomeError):` (passes only if exactly that error is raised).
 
 ### Not yet taught — do NOT use without teaching first
 
-File writing, CSV/JSON modules, `datetime.strptime`, `try`/`except` and raising errors,
+File writing, CSV/JSON modules, `datetime.strptime`, raising your own errors (`raise`), `sys.exit`,
 classes, `@dataclass`, `TypedDict`, `Enum`, dict/set comprehensions,
 comprehensions with `if`, `lambda` (except a tiny `key=` in `sorted()` *after explaining it*), generators,
 decorators, `async`, third-party libraries, `import` of anything beyond what is already in the repo.
