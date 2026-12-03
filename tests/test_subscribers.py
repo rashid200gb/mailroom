@@ -13,6 +13,7 @@ from mailroom.subscribers import (
     parse_year_month_day,
     read_subscribers,
     subscriber_emails,
+    subscriber_records,
 )
 
 EXPECTED_HEADER: str = "first_name,last_name,email,group,joined_on,consent"
@@ -136,3 +137,21 @@ def test_subscriber_emails_last_address() -> None:
 def test_subscriber_emails_skips_the_header() -> None:
     text: str = read_subscribers(SUBSCRIBERS_FILE)
     assert "email" not in subscriber_emails(text)
+
+
+# --- subscriber_records -----------------------------------------------------
+
+
+def test_subscriber_records_has_24_records() -> None:
+    text: str = read_subscribers(SUBSCRIBERS_FILE)
+    assert len(subscriber_records(text)) == 24
+
+
+def test_subscriber_records_first_record() -> None:
+    text: str = read_subscribers(SUBSCRIBERS_FILE)
+    assert subscriber_records(text)[0] == {"first_name": "Ayesha", "email": "ayesha.khan@example.com"}
+
+
+def test_subscriber_records_last_record() -> None:
+    text: str = read_subscribers(SUBSCRIBERS_FILE)
+    assert subscriber_records(text)[23] == {"first_name": "Jonas", "email": "jonas.berg@example.com"}

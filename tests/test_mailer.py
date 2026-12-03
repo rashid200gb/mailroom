@@ -8,7 +8,7 @@
 from email.message import EmailMessage
 
 from mailroom.issue import read_issue
-from mailroom.mailer import SMTP_HOST, SMTP_PORT, build_message
+from mailroom.mailer import SMTP_HOST, SMTP_PORT, build_message, fill_first_name
 
 ISSUE_01_PATH: str = "issues/issue-01.md"
 TO_ADDRESS: str = "ayesha.khan@example.com"
@@ -55,3 +55,28 @@ def test_body_has_no_subject_or_preview_line() -> None:
 def test_only_the_pretend_local_server_is_used() -> None:
     assert SMTP_HOST == "localhost"
     assert SMTP_PORT == 8025
+
+
+# --- fill_first_name --------------------------------------------------------
+
+
+def test_fill_first_name_greets_by_name() -> None:
+    filled: str = fill_first_name(read_issue(ISSUE_01_PATH), "Ayesha")
+    assert "Hi Ayesha," in filled
+
+
+def test_fill_first_name_removes_the_placeholder() -> None:
+    filled: str = fill_first_name(read_issue(ISSUE_01_PATH), "Ayesha")
+    assert "{{first_name}}" not in filled
+
+
+def test_fill_first_name_leaves_other_placeholders() -> None:
+    filled: str = fill_first_name(read_issue(ISSUE_01_PATH), "Ayesha")
+    assert "{{unsubscribe_url}}" in filled
+    assert "{{company_address}}" in filled
+
+
+def test_fill_first_name_leaves_the_original_unchanged() -> None:
+    issue: str = read_issue(ISSUE_01_PATH)
+    fill_first_name(issue, "Ayesha")
+    assert "{{first_name}}" in issue

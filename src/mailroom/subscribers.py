@@ -6,6 +6,7 @@ from datetime import date, timedelta
 
 SUBSCRIBERS_FILE: str = "data/subscribers.csv"
 HEADER_LINES: int = 1   # the first line holds column names, not a subscriber
+FIRST_NAME_COLUMN: int = 0
 EMAIL_COLUMN: int = 2   # first_name=0, last_name=1, email=2
 GROUP_COLUMN: int = 3   # first_name=0, last_name=1, email=2, group=3
 JOINED_COLUMN: int = 4  # joined_on, written as DD/MM/YYYY
@@ -87,3 +88,13 @@ def subscriber_emails(text: str) -> list[str]:
         fields: list[str] = lines[index].split(",")
         emails.append(fields[EMAIL_COLUMN])
     return emails
+
+
+def subscriber_records(text: str) -> list[dict[str, str]]:
+    """Promise: give back one record per subscriber, {"first_name": ..., "email": ...}, in file order."""
+    lines: list[str] = text.splitlines()
+    records: list[dict[str, str]] = []
+    for index in range(HEADER_LINES, len(lines)):
+        fields: list[str] = lines[index].split(",")
+        records.append({"first_name": fields[FIRST_NAME_COLUMN], "email": fields[EMAIL_COLUMN]})
+    return records

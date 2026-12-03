@@ -171,14 +171,16 @@ mailroom/
 ├── tests/                 # run all with: uv run pytest
 │   ├── test_subscribers.py # tests for subscribers.py
 │   ├── test_checks.py     # tests for checks.py (one group per rule)
-│   └── test_issue.py      # tests for issue.py
+│   ├── test_issue.py      # tests for issue.py
+│   └── test_mailer.py     # tests for mailer.py (no network: never connects)
 └── src/
     └── mailroom/
         ├── __init__.py    # empty: marks the folder as a package
         ├── commands.py    # main() entry point; the only module that prints
         ├── subscribers.py # read and count subscribers; dates
         ├── checks.py      # one check per rule in docs/email-rules.md
-        └── issue.py       # check_issue: every rule, problems in rule order
+        ├── issue.py       # read_issue, check_issue: every rule, problems in rule order
+        └── mailer.py      # build and send emails, only to localhost:8025
 ```
 
 ## 8. Repository

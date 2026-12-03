@@ -1,12 +1,12 @@
 # mailer.py: build newsletter emails and send them, only to the pretend local server
 #
-# tests/test_mailer.py tests build_message; send_messages is checked by a real run.
+# tests/test_mailer.py tests build_message and fill_first_name; send_messages is checked by a real run.
 # Run the tests with:  uv run pytest
 
 import smtplib
 from email.message import EmailMessage
 
-from mailroom.checks import PREVIEW_LINE, SUBJECT_LABEL
+from mailroom.checks import FIRST_NAME_PLACEHOLDER, PREVIEW_LINE, SUBJECT_LABEL
 
 SMTP_HOST: str = "localhost"   # only ever the pretend server on this computer
 SMTP_PORT: int = 8025          # start it with: uv run python -m aiosmtpd -n -l localhost:8025
@@ -45,3 +45,8 @@ def send_messages(messages: list[EmailMessage]) -> None:
     with smtplib.SMTP(SMTP_HOST, SMTP_PORT) as server:
         for message in messages:
             server.send_message(message)
+
+
+def fill_first_name(issue_text: str, first_name: str) -> str:
+    """Promise: give back a copy of the issue with every {{first_name}} replaced by `first_name`."""
+    return issue_text.replace(FIRST_NAME_PLACEHOLDER, first_name)
