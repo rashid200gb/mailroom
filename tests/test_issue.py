@@ -5,6 +5,8 @@
 # The broken example is issues/issue-01.md with three lines changed. A silent .replace
 # would make the problem list shorter than expected, so the test would fail loudly.
 
+import pytest
+
 from mailroom.issue import check_issue, read_issue
 
 ISSUE_01_PATH: str = "issues/issue-01.md"
@@ -33,3 +35,11 @@ def test_several_mistakes_give_every_problem_in_rule_order() -> None:
         "greeting does not use {{first_name}}",
         "main link is missing",
     ]
+
+
+# --- errors commands.py relies on (it catches these and prints a friendly message) ---
+
+
+def test_read_issue_missing_file_raises_file_not_found() -> None:
+    with pytest.raises(FileNotFoundError):
+        read_issue("issues/no-such-file.md")

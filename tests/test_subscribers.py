@@ -4,6 +4,8 @@
 
 from datetime import date
 
+import pytest
+
 from mailroom.subscribers import (
     SUBSCRIBERS_FILE,
     count_emails,
@@ -131,3 +133,21 @@ def test_subscriber_records_first_record() -> None:
 def test_subscriber_records_last_record() -> None:
     text: str = read_subscribers(SUBSCRIBERS_FILE)
     assert subscriber_records(text)[23] == {"first_name": "Jonas", "email": "jonas.berg@example.com"}
+
+
+# --- errors commands.py relies on (it catches these and prints a friendly message) ---
+
+
+def test_parse_impossible_date_raises_value_error() -> None:
+    with pytest.raises(ValueError):
+        parse_year_month_day("2026-02-31")
+
+
+def test_parse_words_raises_value_error() -> None:
+    with pytest.raises(ValueError):
+        parse_year_month_day("hello")
+
+
+def test_parse_too_few_parts_raises_index_error() -> None:
+    with pytest.raises(IndexError):
+        parse_year_month_day("2026-12")
