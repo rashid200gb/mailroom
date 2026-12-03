@@ -11,8 +11,13 @@ agent (Claude Code, Codex, Cursor, Copilot, etc.).
   following **Chapter 13 — Programming Fundamentals in the AI Era** of *The AI Agent Factory*
   (Panaversity): https://agentfactory.panaversity.org/building-ai-workers/programming-fundamentals/
 - **Language:** Python only (the book also shows TypeScript; ignore it here).
-- **What the app does:** not decided yet. The learner will describe each feature. Do not invent
-  features or "helpful" extras — build only what is asked.
+- **What the app does:** a small newsletter tool. It reads the practice subscriber list
+  (`data/subscribers.csv`), checks a newsletter issue against the five rules in
+  `docs/email-rules.md`, and sends it, one email per subscriber with their first name filled in,
+  only to the pretend local mail server (`localhost:8025`). Commands: `count`,
+  `next-monday <YYYY-MM-DD>`, `check <issue file>`, `send <issue file>` (see README.md).
+  The learner describes each new feature. Do not invent features or "helpful" extras — build
+  only what is asked.
 
 The goal is that **the learner understands every line**, not that the code gets written fast.
 
@@ -171,7 +176,8 @@ mailroom/
 ├── docs/
 │   └── email-rules.md     # the five rules every newsletter issue must follow
 ├── issues/
-│   └── issue-01.md        # a sample issue that follows every rule
+│   ├── issue-01.md        # a sample issue that follows every rule
+│   └── issue-02-broken.md # issue-01 with three mistakes (subject, greeting, link)
 ├── tests/                 # run all with: uv run pytest
 │   ├── test_subscribers.py # tests for subscribers.py
 │   ├── test_checks.py     # tests for checks.py (one group per rule)
