@@ -135,6 +135,7 @@ faith** — every claim is checked by running the code (and, from 13.11 on, by t
 - Only the commands module prints.
 - Do not add dependencies, config, CI, or tools without asking.
 - Commit only when the learner asks. Use short, clear commit messages.
+- Undo a bad merge with a revert pull request, then add the test that would have caught it.
 
 ## 6. Workbench
 
