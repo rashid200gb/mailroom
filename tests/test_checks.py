@@ -86,6 +86,18 @@ def test_second_line_not_a_preview_gives_one_problem() -> None:
     assert check_preview(issue) == ["line is missing"]
 
 
+def test_preview_moved_below_greeting_is_missing() -> None:
+    # Would have caught PR #1, which accepted a Preview line anywhere (rule 2 says line 2).
+    issue: str = read_issue(ISSUE_01_PATH)
+    issue = issue.replace(ISSUE_01_PREVIEW_LINE, "")
+    issue = issue.replace(ISSUE_01_GREETING_LINE, ISSUE_01_GREETING_LINE + "\n" + ISSUE_01_PREVIEW_LINE)
+    # setup check: the preview is still in the issue, just not on line 2
+    lines: list[str] = issue.splitlines()
+    assert ISSUE_01_PREVIEW_LINE in lines, "the preview line should still be in the issue"
+    assert lines[1] != ISSUE_01_PREVIEW_LINE, "the preview line should no longer be line 2"
+    assert check_preview(issue) == ["line is missing"]
+
+
 # --- check_greeting (rule 3) ------------------------------------------------
 
 
