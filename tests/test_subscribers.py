@@ -12,7 +12,6 @@ from mailroom.subscribers import (
     first_monday_of_next_month,
     parse_year_month_day,
     read_subscribers,
-    subscriber_emails,
     subscriber_records,
 )
 
@@ -114,29 +113,6 @@ def test_parse_leading_zeros() -> None:
 
 def test_parse_next_year() -> None:
     assert parse_year_month_day("2027-01-04") == date(2027, 1, 4)
-
-
-# --- subscriber_emails ------------------------------------------------------
-
-
-def test_subscriber_emails_has_24_addresses() -> None:
-    text: str = read_subscribers(SUBSCRIBERS_FILE)
-    assert len(subscriber_emails(text)) == 24
-
-
-def test_subscriber_emails_first_address() -> None:
-    text: str = read_subscribers(SUBSCRIBERS_FILE)
-    assert subscriber_emails(text)[0] == "ayesha.khan@example.com"
-
-
-def test_subscriber_emails_last_address() -> None:
-    text: str = read_subscribers(SUBSCRIBERS_FILE)
-    assert subscriber_emails(text)[23] == "jonas.berg@example.com"
-
-
-def test_subscriber_emails_skips_the_header() -> None:
-    text: str = read_subscribers(SUBSCRIBERS_FILE)
-    assert "email" not in subscriber_emails(text)
 
 
 # --- subscriber_records -----------------------------------------------------

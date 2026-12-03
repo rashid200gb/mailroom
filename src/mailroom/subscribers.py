@@ -80,16 +80,6 @@ def parse_year_month_day(text: str) -> date:
     return date(int(parts[0]), int(parts[1]), int(parts[2]))
 
 
-def subscriber_emails(text: str) -> list[str]:
-    """Promise: give back every subscriber's email address, in file order (header skipped)."""
-    lines: list[str] = text.splitlines()
-    emails: list[str] = []
-    for index in range(HEADER_LINES, len(lines)):
-        fields: list[str] = lines[index].split(",")
-        emails.append(fields[EMAIL_COLUMN])
-    return emails
-
-
 def subscriber_records(text: str) -> list[dict[str, str]]:
     """Promise: give back one record per subscriber, {"first_name": ..., "email": ...}, in file order."""
     lines: list[str] = text.splitlines()
